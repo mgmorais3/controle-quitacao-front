@@ -37,15 +37,15 @@ export default function AssociateSelect({ onSelect }: { onSelect: (associate: As
   };
 
   return (
-    <div>
-      <label htmlFor="associate" className="mb-3 block text-sm font-semibold text-zinc-100">
-        Selecionar Associado
+    <div className="space-y-3">
+      <label htmlFor="associate" className="block text-sm font-semibold text-slate-100">
+        Selecionar associado
       </label>
       <select
         id="associate"
         value={selectedId}
         onChange={handleChange}
-        className="w-full rounded-2xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm text-zinc-100 outline-none transition duration-150 ease-in-out focus:border-zinc-500 focus:ring-2 focus:ring-zinc-700"
+        className="w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-100 outline-none transition duration-150 ease-in-out focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20"
       >
         <option value="">Selecione um associado</option>
         {associates.map((associate) => (

@@ -1,97 +1,87 @@
-import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { cookies } from "next/headers";
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import EmailField from "../components/EmailField";
 import PasswordField from "../components/PasswordField";
+import PhoneField from "../components/PhoneField";
+import { useLogin } from "../hooks";
 
-export const metadata: Metadata = {
-  title: "Login",
-  description: "Página de login com validação de e-mail e senha",
-};
+export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [telefone, setTelefone] = useState("");
+  const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const router = useRouter();
+  const { login, error, isLoggingIn } = useLogin();
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ callbackUrl?: string; error?: string }>;
-}) {
-  const params = await searchParams;
-  const callbackUrl = params.callbackUrl || "/";
-  const hasError = params.error === "invalid";
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setErrorMessage(null);
 
-  async function handleLogin(formData: FormData) {
-    "use server";
-
-    const email = formData.get("email") as string;
-    const password = formData.get("password") as string;
-
-    // Simulação de validação (substitua por sua lógica real)
-    if (email === "admin@example.com" && password === "123456") {
-      // Definir cookie de autenticação
-      const cookieStore = await cookies();
-      cookieStore.set("authenticated", "true", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        maxAge: 60 * 60 * 24 * 7, // 7 dias
-      });
-
-      redirect(callbackUrl);
+    if (!email.trim() && !telefone.trim()) {
+      setErrorMessage("Informe e-mail ou telefone e sua senha.");
+      return;
     }
 
-    // Se falhar, redirecionar de volta para login com erro
-    redirect(`/login?error=invalid&callbackUrl=${encodeURIComponent(callbackUrl)}`);
-  }
+    try {
+      await login({ email: email.trim() || undefined, telefone: telefone.trim() || undefined, password });
+      router.push("/");
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Falha ao autenticar.");
+    }
+  };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-6 py-16 text-zinc-100">
-      <main className="w-full max-w-2xl rounded-[2rem] border border-zinc-800 bg-zinc-900/95 p-8 shadow-2xl shadow-black/40 sm:p-10">
+    <div className="flex min-h-screen items-center justify-center px-6 py-16">
+      <main className="w-full max-w-2xl rounded-4xl border border-slate-800 bg-slate-950/95 p-8 shadow-[0_35px_120px_-45px_rgba(15,23,42,0.8)] sm:p-10">
         <div className="mb-8 space-y-3 text-center">
-          <p className="text-sm uppercase tracking-[0.22em] text-zinc-500">Acesso seguro</p>
-          <h1 className="text-3xl font-semibold tracking-tight text-white">Entrar na sua conta</h1>
-          <p className="max-w-xl text-sm leading-6 text-zinc-400">
-            Faça login para acessar o painel, visualizar seus dados e continuar usando o serviço.
+          <p className="text-sm uppercase tracking-[0.22em] text-slate-500">Acesso seguro</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-100">Entrar na sua conta</h1>
+          <p className="max-w-xl text-sm leading-6 text-slate-400">
+            Faça login usando as credenciais da plataforma para receber um token JWT seguro.
           </p>
         </div>
 
-        {hasError && (
-          <div className="mb-6 rounded-2xl border border-rose-700 bg-rose-950/50 p-4 text-sm text-rose-300">
-            E-mail ou senha incorretos. Tente novamente.
+        {(errorMessage || error) && (
+          <div className="mb-6 rounded-3xl border border-rose-700/80 bg-rose-950/60 p-4 text-sm text-rose-300">
+            {errorMessage || (error as Error)?.message}
           </div>
         )}
 
-        <form action={handleLogin} className="space-y-6">
-          <EmailField hint="Digite o e-mail usado no cadastro." />
-          <PasswordField hint="Digite sua senha." />
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <EmailField
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            hint="Use o e-mail ou o telefone cadastrado."
+            label="E-mail"
+          />
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <label className="inline-flex items-center gap-2 text-sm text-zinc-400">
-              <input type="checkbox" name="remember" className="h-4 w-4 rounded border-zinc-700 bg-zinc-900 text-cyan-500 focus:ring-cyan-500" />
-              Manter conectado
-            </label>
-            <a href="#" className="text-sm text-cyan-400 transition hover:text-cyan-300">
-              Esqueceu a senha?
-            </a>
-          </div>
+          <PhoneField
+            value={telefone}
+            onChange={(e) => setTelefone(e.target.value)}
+            hint="Use o telefone cadastrado ou o e-mail acima."
+            label="Telefone"
+          />
+
+          <PasswordField value={password} onChange={(e) => setPassword(e.target.value)} hint="Digite sua senha." />
 
           <button
             type="submit"
-            className="w-full rounded-2xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            disabled={isLoggingIn}
+            className="w-full rounded-2xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            Entrar
+            {isLoggingIn ? "Entrando..." : "Entrar"}
           </button>
         </form>
 
-        <p className="mt-8 text-center text-sm text-zinc-500">
-          Não tem uma conta?{' '}
-          <a href="#" className="font-medium text-white transition hover:text-cyan-300">
-            Crie uma agora
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <a
+            href="/register"
+            // className="inline-flex items-center justify-center rounded-2xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-cyan-400 hover:text-cyan-300"
+          >
+            Não tem conta? Cadastrar-se
           </a>
-        </p>
-
-        <div className="mt-6 rounded-2xl border border-amber-700 bg-amber-950/50 p-4 text-sm text-amber-300">
-          <strong>Credenciais de teste:</strong><br />
-          E-mail: admin@example.com<br />
-          Senha: 123456
         </div>
       </main>
     </div>

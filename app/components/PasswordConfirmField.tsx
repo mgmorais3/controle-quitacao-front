@@ -85,10 +85,10 @@ export default function PasswordConfirmField({
   };
 
   return (
-    <div className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white/90 p-5 shadow-sm shadow-zinc-200/60 dark:border-zinc-800 dark:bg-zinc-950/80 dark:shadow-black/10 sm:p-6">
+    <div className="rounded-3xl border border-slate-800 bg-slate-950/95 p-5 shadow-sm shadow-slate-950/40 sm:p-6">
       <div className="space-y-5">
         <div>
-          <label htmlFor={id} className="mb-3 block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <label htmlFor={id} className="mb-3 block text-sm font-semibold text-slate-100">
             {label}
           </label>
           <div className="relative">
@@ -100,12 +100,12 @@ export default function PasswordConfirmField({
               onChange={handleChange}
               placeholder={placeholder}
               autoComplete={autoComplete}
-              className="peer w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-950 outline-none transition duration-150 ease-in-out placeholder:text-zinc-400 focus:border-zinc-500 focus:ring-2 focus:ring-zinc-200 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-500 dark:focus:ring-zinc-700"
+              className="peer w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-100 outline-none transition duration-150 ease-in-out placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20"
             />
             <button
               type="button"
               onClick={() => setVisible((current) => !current)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-transparent bg-zinc-100/90 px-3 py-1 text-xs font-medium text-zinc-800 transition hover:bg-zinc-200 dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:bg-zinc-800"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-slate-700 bg-slate-900/95 px-3 py-1 text-xs font-medium text-slate-100 transition hover:bg-slate-800"
             >
               {visible ? "Ocultar" : "Mostrar"}
             </button>
@@ -113,7 +113,7 @@ export default function PasswordConfirmField({
         </div>
 
         <div>
-          <label htmlFor={`${id}-confirm`} className="mb-3 block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+          <label htmlFor={`${id}-confirm`} className="mb-3 block text-sm font-semibold text-slate-100">
             Confirmar senha
           </label>
           <input
@@ -124,16 +124,16 @@ export default function PasswordConfirmField({
             onChange={handleConfirmChange}
             placeholder="Repita sua senha"
             autoComplete="new-password"
-            className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-950 outline-none transition duration-150 ease-in-out placeholder:text-zinc-400 focus:border-zinc-500 focus:ring-2 focus:ring-zinc-200 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-500 dark:focus:ring-zinc-700"
+            className="w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-100 outline-none transition duration-150 ease-in-out placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20"
           />
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between text-xs font-medium text-zinc-600 dark:text-zinc-300">
+          <div className="flex items-center justify-between text-xs font-medium text-slate-400">
             <span>Força da senha</span>
             <span>{strength.label}</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
+          <div className="h-2 overflow-hidden rounded-full bg-slate-800">
             <div
               className={`h-full rounded-full ${strengthLevels[strength.score - 1]?.color ?? "bg-rose-500"} ${strengthLevels[strength.score - 1]?.width ?? "w-0"} transition-all duration-300`}
             />
@@ -141,7 +141,7 @@ export default function PasswordConfirmField({
         </div>
 
         {(hint || errorMessage) ? (
-          <p className={`text-xs ${errorMessage ? "text-rose-600 dark:text-rose-300" : "text-zinc-500 dark:text-zinc-400"}`}>
+          <p className={`text-xs ${errorMessage ? "text-rose-300" : "text-slate-400"}`}>
             {errorMessage || hint}
           </p>
         ) : null}

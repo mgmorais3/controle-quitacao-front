@@ -60,12 +60,12 @@ export default function AssociadoPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-950 px-6 py-16 text-zinc-100">
-      <main className="w-full max-w-2xl rounded-[2rem] border border-zinc-800 bg-zinc-900/95 p-8 shadow-2xl shadow-black/40 sm:p-10">
+    <div className="flex min-h-screen items-center justify-center px-6 py-16">
+      <main className="w-full max-w-2xl rounded-4xl border border-slate-800 bg-slate-950/95 p-8 shadow-[0_35px_120px_-45px_rgba(15,23,42,0.8)] sm:p-10">
         <div className="mb-8 space-y-3 text-center">
-          <p className="text-sm uppercase tracking-[0.22em] text-zinc-500">Cadastro de associado</p>
-          <h1 className="text-3xl font-semibold tracking-tight text-white">Cadastrar novo associado</h1>
-          <p className="max-w-xl text-sm leading-6 text-zinc-400">
+          <p className="text-sm uppercase tracking-[0.22em] text-slate-500">Cadastro de associado</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-100">Cadastrar novo associado</h1>
+          <p className="max-w-xl text-sm leading-6 text-slate-400">
             Preencha os dados básicos do associado. O e-mail é opcional.
           </p>
         </div>
@@ -78,7 +78,6 @@ export default function AssociadoPage() {
               required
               hint={errors.nome}
             />
-            {errors.nome ? <p className="mt-2 text-xs text-rose-300">{errors.nome}</p> : null}
           </div>
 
           <div>
@@ -88,7 +87,6 @@ export default function AssociadoPage() {
               required
               hint={errors.telefone}
             />
-            {errors.telefone ? <p className="mt-2 text-xs text-rose-300">{errors.telefone}</p> : null}
           </div>
 
           <div>
@@ -100,7 +98,7 @@ export default function AssociadoPage() {
           </div>
 
           {resultado && (
-            <div className={`rounded-2xl p-4 text-sm ${resultado.sucesso ? "border border-emerald-700 bg-emerald-950/50 text-emerald-300" : "border border-rose-700 bg-rose-950/50 text-rose-300"}`}>
+            <div className={`rounded-3xl border p-4 text-sm ${resultado.sucesso ? "border-emerald-700 bg-emerald-950/50 text-emerald-300" : "border-rose-700 bg-rose-950/50 text-rose-300"}`}>
               {resultado.mensagem}
             </div>
           )}
@@ -108,7 +106,7 @@ export default function AssociadoPage() {
           <button
             type="submit"
             disabled={enviando}
-            className="w-full rounded-2xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full rounded-2xl bg-cyan-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {enviando ? "Cadastrando..." : "Cadastrar associado"}
           </button>

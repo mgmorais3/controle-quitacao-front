@@ -43,8 +43,8 @@ export default function EmailField({
   };
 
   return (
-    <div className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white/90 p-5 shadow-sm shadow-zinc-200/60 dark:border-zinc-800 dark:bg-zinc-950/80 dark:shadow-black/10 sm:p-6">
-      <label htmlFor={id} className="mb-3 block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+    <div className="space-y-3">
+      <label htmlFor={id} className="block text-sm font-semibold text-slate-100">
         {label}
       </label>
       <input
@@ -57,14 +57,14 @@ export default function EmailField({
         placeholder={placeholder}
         autoComplete={autoComplete}
         required={required}
-        className={`w-full rounded-2xl border px-4 py-3 text-sm outline-none transition duration-150 ease-in-out placeholder:text-zinc-400 focus:ring-2 dark:placeholder:text-zinc-500 ${
+        className={`w-full rounded-2xl border px-4 py-3 text-sm outline-none transition duration-150 ease-in-out placeholder:text-slate-500 focus:ring-2 ${
           isValid
-            ? "border-zinc-200 bg-zinc-50 text-zinc-950 focus:border-zinc-500 focus:ring-zinc-200 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:focus:border-zinc-500 dark:focus:ring-zinc-700"
-            : "border-rose-500 bg-rose-50 text-rose-900 focus:border-rose-500 focus:ring-rose-200 dark:bg-rose-950/20 dark:text-rose-200"
+            ? "border-slate-700 bg-slate-900 text-slate-100 focus:border-cyan-500 focus:ring-cyan-500/20"
+            : "border-rose-500 bg-rose-950/20 text-rose-200 focus:border-rose-500 focus:ring-rose-500/20"
         }`}
       />
       {hint || errorMessage ? (
-        <p className={`mt-3 text-xs ${isValid ? "text-zinc-500 dark:text-zinc-400" : "text-rose-600 dark:text-rose-300"}`}>
+        <p className={`text-xs ${isValid ? "text-slate-400" : "text-rose-300"}`}>
           {errorMessage || hint}
         </p>
       ) : null}

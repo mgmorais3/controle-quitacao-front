@@ -37,8 +37,8 @@ export default function PasswordField({
   };
 
   return (
-    <div className="w-full max-w-md rounded-3xl border border-zinc-200 bg-white/90 p-5 shadow-sm shadow-zinc-200/60 dark:border-zinc-800 dark:bg-zinc-950/80 dark:shadow-black/10 sm:p-6">
-      <label htmlFor={id} className="mb-3 block text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+    <div className="space-y-3">
+      <label htmlFor={id} className="block text-sm font-semibold text-slate-100">
         {label}
       </label>
       <div className="relative">
@@ -50,18 +50,18 @@ export default function PasswordField({
           onChange={handleChange}
           placeholder={placeholder}
           autoComplete={autoComplete}
-          className="peer w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-sm text-zinc-950 outline-none transition duration-150 ease-in-out placeholder:text-zinc-400 focus:border-zinc-500 focus:ring-2 focus:ring-zinc-200 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-500 dark:focus:ring-zinc-700"
+          className="peer w-full rounded-2xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-slate-100 outline-none transition duration-150 ease-in-out placeholder:text-slate-500 focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20"
         />
         <button
           type="button"
           onClick={() => setVisible((current) => !current)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-transparent bg-zinc-100/90 px-3 py-1 text-xs font-medium text-zinc-800 transition hover:bg-zinc-200 dark:bg-zinc-900/90 dark:text-zinc-100 dark:hover:bg-zinc-800"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-slate-700 bg-slate-900/95 px-3 py-1 text-xs font-medium text-slate-100 transition hover:bg-slate-800"
         >
           {visible ? "Ocultar" : "Mostrar"}
         </button>
       </div>
       {hint ? (
-        <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">{hint}</p>
+        <p className="text-xs text-slate-400">{hint}</p>
       ) : null}
     </div>
   );

@@ -1,22 +1,9 @@
 "use client";
 
-import React from "react";
-
 type WhatsAppButtonProps = {
   phoneNumber?: string;
   message: string;
   buttonText?: string;
-};
-
-const buttonStyle: React.CSSProperties = {
-  backgroundColor: "#25D366",
-  color: "#FFF",
-  padding: "12px 24px",
-  borderRadius: "8px",
-  border: "none",
-  cursor: "pointer",
-  fontWeight: "bold",
-  fontSize: "1rem",
 };
 
 export default function WhatsAppButton({
@@ -32,7 +19,11 @@ export default function WhatsAppButton({
   };
 
   return (
-    <button type="button" onClick={handleWhatsAppClick} style={buttonStyle}>
+    <button
+      type="button"
+      onClick={handleWhatsAppClick}
+      className="w-full rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-400 focus-visible:ring-2 focus-visible:ring-emerald-200/75 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+    >
       {buttonText}
     </button>
   );
