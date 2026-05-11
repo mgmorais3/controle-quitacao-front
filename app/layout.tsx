@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import TopNav from "./components/TopNav";
 import { QueryProvider } from "./components/QueryProvider";
+import Sidebar from "./components/Sidebar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,10 +30,15 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} min-h-full antialiased`}
     >
-      <body className="min-h-full bg-slate-950 text-slate-100 font-sans">
+      <body className="min-h-full bg-slate-950 text-slate-100 font-sans flex flex-col">
         <QueryProvider>
           <TopNav />
-          {children}
+          <div className="flex flex-1">
+            <Sidebar />
+            <main className="flex-1 p-4">
+              {children}
+            </main>
+          </div>
         </QueryProvider>
       </body>
     </html>

@@ -11,15 +11,16 @@ export type AuthLoginResponse = {
 };
 
 export async function login(credentials: LoginCredentials) {
-  return apiFetch<AuthLoginResponse>("/api/login", {
+  const { password, ...rest } = credentials;
+  return apiFetch<AuthLoginResponse>("/usuario/login", {
     method: "POST",
     credentials: "include",
-    body: JSON.stringify(credentials),
+    body: JSON.stringify({ ...rest, senha: password }),
   });
 }
 
 export async function fetchCurrentUser() {
-  return apiFetch<AuthMeResponse>("/api/auth/me", {
+  return apiFetch<AuthMeResponse>("/usuario/me", {
     method: "GET",
     credentials: "include",
   });

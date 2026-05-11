@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import WhatsAppButton from "../components/WhatsAppButton";
 import AssociateSelect from "../components/AssociateSelect";
 import TextTemplateSelectEdit from "../components/TextTemplateSelectEdit";
+import { useUser } from "../hooks/useAuth";
 
 interface Associate {
   id: string;
@@ -13,6 +15,22 @@ interface Associate {
 }
 
 export default function NotificarPage() {
+  const { user, isLoading } = useUser();
+  const router = useRouter();
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-slate-100">Carregando...</div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    router.push("/login");
+    return null;
+  }
+
   const [titulo, setTitulo] = useState("");
   const [mensagem, setMensagem] = useState("");
   const [nome, setNome] = useState("");

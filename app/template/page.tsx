@@ -1,8 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useUser } from "../hooks/useAuth";
 
 export default function TemplatePage() {
+  const { user, isLoading } = useUser();
+  const router = useRouter();
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-slate-100">Carregando...</div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    router.push("/login");
+    return null;
+  }
+
   const [nomeTemplate, setNomeTemplate] = useState("");
   const [mensagem, setMensagem] = useState("");
   const [data, setData] = useState("");

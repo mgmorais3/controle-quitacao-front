@@ -14,12 +14,12 @@ type PhoneFieldProps = {
   required?: boolean;
 };
 
-const phonePattern = /^\(21\) \d{5}-\d{4}$/;
+const phonePattern = /^\(\d{2}\) \d{5}-\d{4}$/;
 
 export default function PhoneField({
   id = "telefone",
   label = "Telefone",
-  placeholder = "(21) XXXXX-XXXX",
+  placeholder = "(XX) XXXXX-XXXX",
   value,
   onChange,
   name = "telefone",
@@ -40,7 +40,7 @@ export default function PhoneField({
     // Limita a 9 dígitos (DDD + número)
     const limitedDigits = digits.slice(0, 11);
 
-    // Aplica a máscara (21) XXXXX-XXXX
+    // Aplica a máscara (XX) XXXXX-XXXX
     if (limitedDigits.length <= 2) {
       return limitedDigits;
     } else if (limitedDigits.length <= 7) {
@@ -51,7 +51,7 @@ export default function PhoneField({
   };
 
   const isValid = currentValue.length === 0 || phonePattern.test(currentValue);
-  const errorMessage = !isValid && touched ? "Telefone deve seguir o formato (21) XXXXX-XXXX." : "";
+  const errorMessage = !isValid && touched ? "Telefone deve seguir o formato (XX) XXXXX-XXXX." : "";
 
   const handleChange: React.ChangeEventHandler<HTMLInputElement> = (event) => {
     const formattedValue = formatPhone(event.target.value);

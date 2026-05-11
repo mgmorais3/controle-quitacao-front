@@ -1,13 +1,31 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import EmailField from "../components/EmailField";
 import NameField from "../components/NameField";
 import PhoneField from "../components/PhoneField";
+import { useUser } from "../hooks/useAuth";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AssociadoPage() {
+  const { user, isLoading } = useUser();
+  const router = useRouter();
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-slate-100">Carregando...</div>
+      </div>
+    );
+  }
+
+  if (!user) {
+    router.push("/login");
+    return null;
+  }
+
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [email, setEmail] = useState("");
@@ -22,8 +40,8 @@ export default function AssociadoPage() {
       validationErrors.nome = "Informe um nome válido.";
     }
 
-    if (!/^\(21\) \d{5}-\d{4}$/.test(telefone)) {
-      validationErrors.telefone = "Telefone deve seguir o formato (21) XXXXX-XXXX.";
+    if (!/^\(\d{2}\) \d{5}-\d{4}$/.test(telefone)) {
+      validationErrors.telefone = "Telefone deve seguir o formato (XX) XXXXX-XXXX.";
     }
 
     if (email.length > 0 && !emailPattern.test(email)) {

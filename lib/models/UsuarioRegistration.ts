@@ -15,7 +15,7 @@ export type UsuarioRegistrationErrors = Partial<{
   confirmPassword: string;
 }>;
 
-const TELEFONE_REGEX = /^\(21\) \d{5}-\d{4}$/;
+const TELEFONE_REGEX = /^\(\d{2}\) \d{5}-\d{4}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export class UsuarioRegistration {
@@ -44,7 +44,7 @@ export class UsuarioRegistration {
     }
 
     if (!TELEFONE_REGEX.test(this.telefone)) {
-      this.validationErrors.telefone = "Telefone deve seguir o formato (21) XXXXX-XXXX.";
+      this.validationErrors.telefone = "Telefone deve seguir o formato (XX) XXXXX-XXXX.";
     }
 
     if (this.email.length > 0 && !EMAIL_REGEX.test(this.email)) {

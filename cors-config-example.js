@@ -4,7 +4,7 @@ import cors from 'cors';
 const corsOptions = {
   origin: process.env.NODE_ENV === 'production'
     ? 'https://seudominio.com' // Domínio de produção
-    : 'http://localhost:3000', // Frontend Next.js em desenvolvimento
+    : 'http://localhost:3001', // Frontend Next.js em desenvolvimento
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true, // Permite cookies/sessões

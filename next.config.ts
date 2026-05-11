@@ -4,8 +4,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: '/usuario',
-        destination: 'http://localhost:3001/usuario',
+        source: '/usuario/:path*',
+        destination: 'http://localhost:3001/usuario/:path*',
       },
     ];
   },
